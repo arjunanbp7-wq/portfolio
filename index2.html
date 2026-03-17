@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Arjunan's portfolio</title>
+        <style>
+
+        
+
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body{
+                
+                font-family: 'Arial',sans-serif;
+                color: #fff;
+                scroll-behavior: smooth;
+            }
+
+            /*NAVBAR*/
+            nav{
+                position: fixed;
+                top: 0;
+                width: 100%;
+                background: rgb(0,0,0,0.3);
+                padding: 20px 60px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                z-index: 1000;
+            }
+
+            .logo{
+                font-size: 22px;
+                font-weight: bold;
+                color: gold;
+            }
+
+
+           nav ul{
+            list-style: none;
+            display: flex;
+            gap: 30px;
+
+           }
+
+           nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: 0.3s;
+            position: relative;
+
+           }
+
+           nav a::after{
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: gold;
+            left: 0;
+            bottom: -5px;
+            transition: 0.3s;
+            
+           }
+
+           /* SECTION STYLES*/
+
+           section{
+               min-height: 100vh;
+
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               flex-direction: column;
+
+               text-align: center;
+               font-size: 30px;
+
+               position: sticky;
+               top: 0;
+
+               background-size: cover;
+               background-position: center;
+
+               transition: opacity 0.6s ease;
+           }
+
+
+
+        /*Backgrounds*/
+
+        #home {background: url(bg1.jpg) center/cover no-repeat;}
+
+        #about {background: url(bg2.avif) center/cover no-repeat;}
+
+        #projects {background: url(bg3.avif) center/cover no-repeat;}
+
+        #skills {background: url(bg4.avif) center/cover no-repeat;}
+        
+        #resume{background: url(bg6.avif) center/cover no-repeat;}
+
+        #contact {background: url(bg7.avif) center/cover no-repeat;}
+
+     
+        /*DARK OVERLAY*/
+
+        section::before{
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 0;
+        }
+
+        section *{
+            position: relative;
+            z-index: 1;
+        }
+
+        /*HERO*/
+
+        #home h1{
+            font-size: 60px;
+            color: gold;
+        }
+
+        #home p{
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        /*PROJECT CARDS*/
+
+
+
+        .card{
+           
+    flex: 0 0 calc(33.333% - 27px);
+    height: 350px;
+
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    align-items: center;
+    
+
+    padding: 20px;
+    border-radius: 20px;
+    transition: 0.4s;
+    /* scroll-snap-align: center; */
+
+    transition: 0.4s;
+   
+}
+        
+
+        .card:hover{
+            transform: scale(1.08);
+            box-shadow: 0 20px 40px rgb(0,0,0,0.4);
+        }
+
+     /*TEXT*/
+
+     p{
+        font-size: 18px;
+        max-width: 600px;
+        margin-top: 20px;
+     }
+
+     /*RESUME BUTTON*/
+
+     .resume-btn{
+        margin-top: 30px;
+        padding: 15px 40px;
+
+        font-size: 18px;
+        font-weight: bold;
+
+        background: gold;
+        color: black;
+
+        border: none;
+        border-radius: 30px;
+
+        cursor: pointer;
+        transition: 0.4s;
+     }
+
+     /*Hover effect*/
+
+     .resume-btn:hover{
+        transform: scale(1.1);
+        background: black;
+        color: gold;
+
+        box-shadow: 0 0 20px gold;
+     }
+   
+     #progress-bar{
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        height: 5px;
+        width: 0%;
+
+        background: gold;
+        z-index: 2000;
+     }
+    
+     #typing::after{
+        content: "|";
+        animation: blink 1s infinite;
+        margin-left: 5px;
+     }
+
+     @keyframes blink{
+        0%{opacity:1;}
+        50%{opacity: 0;}
+        100%{opacity: 1;}
+     }
+
+ .project-links{
+    display: flex;
+    gap: 10px;
+
+    margin-top: 10px;
+ }
+
+ .demo-btn{
+    padding: 8px 18px;
+    border: none;
+    border-radius: 20px;
+
+    background: gold;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+
+transition: 0.3s;
+}
+
+.demo-btn:hover{
+    background: black;
+    color: gold;
+}
+
+.project-img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+
+}
+#projects{
+    padding-top: 140px;
+    padding-bottom: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 20px;
+}
+
+.carousel{
+    width: 90%;
+    overflow: hidden;
+    margin-top: 20px;
+    transition: transform 0.6s ease;
+}
+
+.carousel-track{
+    display: flex;
+    gap: 40px;
+    transition: transform 0.8s ease;
+    width: 200%;
+
+}
+.slider-buttons{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:40px;
+position: relative;
+z-index: 20;
+}
+
+.slide-btn{
+width:55px;
+height:55px;
+border-radius:50%;
+border:none;
+
+background:gold;
+color:black;
+
+font-size:22px;
+font-weight:bold;
+
+cursor:pointer;
+transition:0.3s;
+}
+
+.slide-btn:hover{
+background:black;
+color:gold;
+box-shadow:0 0 15px gold;
+transform:scale(1.1);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </style>
+    </head>
+    <body>
+
+        <!--NAVBAR-->
+
+        <nav>
+            <div class="logo">Arjunan's Portfolio</div>
+
+            <ul>
+
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+         
+          </ul>
+        </nav>
+
+        <div id="progress-bar"></div>
+        <!--HOME-->
+
+        <section id="home">
+            <h1>Hello, I'm <span id="typing"></span></h1>
+         
+        </section>
+
+         <!--About-->
+
+         <section id="about">
+            <h1>About Me</h1>
+            <p>I am a passionate developer who builds modern web applications using HTML, CSS, JavaScript and Django.</p>
+
+         </section>
+<!--projects-->!
+
+         <section id="projects">
+<h1>Works</h1>
+
+
+<div class="carousel">
+<div class="carousel-track">
+
+<div class="card">
+<img src="watch title.png" class="project-img">
+<h3>Online Watch Store</h3>
+<p>Online watch store built using HTML, CSS and JavaScript.</p>
+<a href="http://127.0.0.1:5503/index.html" class="demo-btn">Live Demo</a>
+</div>
+
+<div class="card">
+<img src="apple title.png" class="project-img">
+<h3>Online Apple Store</h3>
+<p>Online Apple Store built using Django, HTML, CSS and JavaScript.</p>
+<a href="http://127.0.0.1:5502/index.html" class="demo-btn">Live Demo</a>
+</div>
+
+<div class="card">
+<img src="candle title.png" class="project-img">
+<h3>Online Candle Store</h3>
+<p>Online candle store built using HTML, CSS, JavaScript and Django.</p>
+<a href="https://arjunanbp7-wq.github.io/candles-2/" class="demo-btn">Live Demo</a>
+</div>
+
+<div class="card">
+<img src="library title.png" class="project-img">
+<h3>Library Management System</h3>
+<p>Library management system built using HTML, CSS and JavaScript.</p>
+<a href="http://127.0.0.1:8000/" class="demo-btn">Live Demo</a>
+</div>
+
+<div class="card">
+<img src="employee title.png" class="project-img">
+<h3>Employee Management System</h3>
+<p>Employee management system built using HTML, CSS and JavaScript.</p>
+<a href="http://127.0.0.1:8000/" class="demo-btn">Live Demo</a>
+</div>
+
+<div class="card">
+<img src="project title.png" class="project-img">
+<h3>Portfolio Website</h3>
+<p>Modern portfolio website built using HTML, CSS and JavaScript.</p>
+<a href="" class="demo-btn">Live Demo</a>
+</div>
+
+</div>
+</div>
+
+<div class="slider-buttons">
+<button class="slide-btn" onclick="slidePrev()">◀</button>
+<button class="slide-btn" onclick="slideNext()">▶</button>
+</div>
+</section>
+
+        
+        
+
+         <!--SKILLS-->
+
+    <section id="skills">
+        <h1>Skills</h1>
+
+        <p>HTML .CSS .JavaScript .Python .Django</p>
+    </section>
+
+    <!--Resume-->
+    <section id="resume">
+        <h1>Resume</h1>
+        <p>You can view my resume below.</p>
+
+        <a href="updated cv.png" target="_blank">
+            <button class="resume-btn">View Resume</button>
+        </a>
+    </section>
+
+    <!--CONTACT-->
+
+    <section id="contact">
+        <h1>Contact</h1>
+
+        <p>Email:arjunanbp7@gmail.com</p>
+        <p>Phone:+91 7994859449</p>
+    </section>
+<script>
+
+/* PARALLAX SCROLL EFFECT */
+
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+
+    sections.forEach((section, index) => {
+
+        const rect = section.getBoundingClientRect();
+        const offset = rect.top * 0.2;
+
+        section.style.transform = `translateY(${offset}px)`;
+
+    });
+
+});
+
+
+/* SCROLL PROGRESS BAR */
+
+window.addEventListener("scroll", () => {
+
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+    const scrollPercent = (scrollTop / scrollHeight) * 100;
+
+    document.getElementById("progress-bar").style.width = scrollPercent + "%";
+
+});
+
+
+/* TYPING ANIMATION */
+
+const textArray = [
+    "Arjunan",
+    "a Web Developer",
+    "a Programmer",
+    "a Designer"
+];
+
+let typingIndex = 0;
+let charIndex = 0;
+
+const typingElement = document.getElementById("typing");
+
+function typeText(){
+
+    if(charIndex < textArray[typingIndex].length){
+
+        typingElement.textContent += textArray[typingIndex].charAt(charIndex);
+        charIndex++;
+
+        setTimeout(typeText, 80);
+
+    } else {
+
+        setTimeout(eraseText, 1500);
+
+    }
+
+}
+
+function eraseText(){
+
+    if(charIndex > 0){
+
+        typingElement.textContent =
+        textArray[typingIndex].substring(0, charIndex - 1);
+
+        charIndex--;
+
+        setTimeout(eraseText, 40);
+
+    } else {
+
+        typingIndex++;
+
+        if(typingIndex >= textArray.length){
+            typingIndex = 0;
+        }
+
+        setTimeout(typeText, 200);
+
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    setTimeout(typeText, 500);
+
+});
+
+
+const track = document.querySelector(".carousel-track");
+
+let index = 0;
+const maxIndex = 1;
+
+function slideNext(){
+
+index++;
+
+if(index > maxIndex){
+index = 0;
+}
+
+track.style.transform = `translateX(-${index*100}%)`;
+
+}
+
+function slidePrev(){
+
+index--;
+
+if(index < 0){
+index = maxIndex;
+}
+
+track.style.transform = `translateX(-${index*100}%)`;
+
+}
+</script>
+</body>
+</html>```html
