@@ -85,6 +85,7 @@ text-align:center;
 #projects{background:url(bg3.avif) center/cover no-repeat;}
 #skills{background:url(bg4.avif) center/cover no-repeat;}
 #resume{background:url(bg6.avif) center/cover no-repeat;}
+#certifications{background: url(bg5.webp) center/cover no-repeat;}
 #contact{background:url(bg7.avif) center/cover no-repeat;}
 
 /* DARK OVERLAY */
@@ -147,12 +148,16 @@ flex-direction:column;
 justify-content:space-between;
 align-items:center;
 
-transition:0.4s;
+transition: all 0.3s ease;
 }
 
 .card:hover{
 transform:scale(1.05);
 box-shadow:0 20px 40px rgba(0,0,0,0.4);
+
+background: rgba(0,123,255,0.15);
+border: 1px solid rgba(0,123,255,0.6);
+box-shadow: 0 0 25px rgba(0,123,255,0.6);
 }
 
 .project-img{
@@ -216,12 +221,13 @@ color:black;
 border:none;
 border-radius:30px;
 cursor:pointer;
+transition: all 0.3s ease;
 }
 
 .resume-btn:hover{
-background:black;
-color:gold;
-box-shadow:0 0 20px gold;
+background:rgba(0,123,255,0.15);
+border: 1px solid rgba(0,123,255,0.6);
+box-shadow:0 0 25px rgba(0,123,255,0.6);
 }
 
 /*SKILLS SECTION*/
@@ -257,7 +263,7 @@ border-radius:15px;
 backdrop-filter:blur(10px);
 
 text-align:center;
-transition:0.3s;
+transition: all 0.3s ease;
 
 scroll-snap-align:center;
 }
@@ -265,6 +271,9 @@ scroll-snap-align:center;
 .skill-box:hover{
 transform:translateY(-8px);
 box-shadow:0 10px 30px rgba(0,0,0,0.4);
+background: rgba(0,123,255,0.15);
+border: 1px solid rgba(0,123,255,0.6);
+box-shadow: 0 0 20px rgba(0,123,255,0.6);
 }
 
 .skill-box img{
@@ -330,12 +339,14 @@ padding:12px 20px;
 border-radius:12px;
 backdrop-filter:blur(8px);
 
-transition:0.3s;
+transition:all 0.3s ease;
 }
 
 .contact-item:hover{
 transform:scale(1.05);
-box-shadow:0 0 15px gold;
+background: rgba(0,123,255,0.15);
+border: 1px solid rgba(0,123,255,0.6);
+box-shadow:0 0 25px rgba(0,123,255,0.6);
 }
 
 /* ICON BOX (forces same size) */
@@ -376,6 +387,80 @@ color:#fff;
 }
 
 
+/* CERTIFICATIONS SECTION */
+#certifications{
+    
+padding-top:100px;
+}
+
+/* CAROUSEL */
+
+.cert-carousel{
+width:90%;
+overflow:hidden;
+margin-top:40px;
+}
+
+.cert-track{
+display:flex;
+gap:40px;
+transition:transform 0.7s ease;
+}
+
+/* CARD */
+
+.cert-card{
+flex:0 0 calc(33.333% - 27px);
+height:300px;
+
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(12px);
+
+border-radius:20px;
+overflow: hidden;
+
+
+display:flex;
+flex-direction:column;
+
+
+transition:0.4s;
+}
+
+.cert-card:hover{
+transform:scale(1.05);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* IMAGE */
+
+.cert-img{
+width:100%;
+height:93%;
+object-fit:cover;
+display: block;
+
+}
+
+.cert-card h3{
+color:gold;
+font-size:16px;
+}
+
+/* BUTTONS */
+
+.cert-buttons{
+display:flex;
+gap:25px;
+margin-top:40px;
+}
+
+.cert-link{
+text-decoration:none;
+color:inherit;
+display:block;
+flex:0 0 calc(33.333% - 27px);
+}
 
 
 
@@ -396,6 +481,7 @@ color:#fff;
 <li><a href="#about">About</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#skills">Skills</a></li>
+<li><a href="#certifications">Certifications</a></li>
 <li><a href="#resume">Resume</a></li>
 <li><a href="#contact">Contact</a></li>
 </ul>
@@ -487,22 +573,22 @@ Seeking an entry-level opportunity to apply my skills, contribute to real-world 
 <div class="skills-container">
 
 <div class="skill-box">
-<img src="css html.png">
-<h3>HTML & CSS</h3>
+<img src="all.jpeg">
+<h3>HTML CSS JS BS</h3>
 <div class="progress"><div class="progress-bar html"></div></div>
 </div>
 
 
 
 <div class="skill-box">
-<img src="python.jpeg">
-<h3>Python</h3>
+<img src="pydj.png">
+<h3>Python Django</h3>
 <div class="progress"><div class="progress-bar python"></div></div>
 </div>
 
 <div class="skill-box">
-<img src="django.png">
-<h3>Django</h3>
+<img src="mongodb.png">
+<h3>Mongo DB</h3>
 <div class="progress"><div class="progress-bar django"></div></div>
 </div>
 
@@ -513,14 +599,70 @@ Seeking an entry-level opportunity to apply my skills, contribute to real-world 
 </div>
 
 </div>
-
 </section>
 
+<section id="certifications">
+    <h1>Certifications</h1>
+
+    <div class="cert-carousel">
+        <div class="cert-track">
+    
+<a href="cer1.pdf" target="_blank" class="cert-link">
+<div class="cert-card">
+<img src="cer1.jpeg.png" class="cert-img">
+<h3>Canva BootCamp</h3>
+</div>
+</a>
+
+<a href="cer2.pdf" target="_blank" class="cert-link">
+<div class="cert-card">
+<img src="cer2.jpeg.png" class="cert-img">
+<h3>View Transitions API Essentials Workshop</h3>
+</div>
+</a>
+
+<a href="cer3.pdf" target="_blank" class="cert-link">
+<div class="cert-card">
+<img src="cer3.jpeg.png" class="cert-img">
+<h3>E-commerce Review Insights Essentials : </h3>
+</div>
+</a>
+
+<a href="cer4.pdf" target="_blank" class="cert-link">
+    <div class="cert-card">
+        <img src="cer4.jpeg.png" class="cert-img">
+        <h3>SQL XAST Essentials Workshop </h3>
+    </div>
+</a>
+
+<a href="cer5.pdf" target="_blank" class="cert-link">
+    <div class="cert-card">
+        <img src="cer5.jpeg.png" class="cert-img">
+        <h3>HTML & CSS Bootcamp</h3>
+    </div>
+</a>
+
+<a href="cer6.pdf" target="_blank" class="cert-link">
+    <div class="cert-card">
+        <img src="cer6.jpeg.png" class="cert-img">
+        <h3>SQL Bootcamp</h3>
+    </div>
+</a>
+
+</div>
+</div>
+
+<div class="cert-buttons">
+    <button onclick="certPrev()" class="slide-btn">◀</button>
+    <button onclick="certNext()" class="slide-btn">▶</button>
+</div>
+
+</section>
 
 <section id="resume">
 <h1>Resume</h1>
 <p>You can view my resume below</p>
-<a href="cv .jpeg" target="_blank">
+<a href="Black and White Minimalist Professional Resume A4.pdf" target="_blank">
 <button class="resume-btn">View Resume</button>
 </a>
 </section>
@@ -548,15 +690,16 @@ Seeking an entry-level opportunity to apply my skills, contribute to real-world 
 
 <div class="contact-item">
     <img src="github.png">
-    <a href="" target="_blank">
-
-    </a>
+    <a href="https://github.com/arjunanbp7-wq" target="_blank">
+        <p>GitHub Profile</p>
+        </a>
 </div>
 
 <div class="contact-item">
     <img src="linkedin.png">
-    <a href="" target="_blank">
-        
+    <a href="https://www.linkedin.com/in/arjunan-bp-6b4125312" target="_blank">
+        <p>Linkedin Profile</p>
+
     </a>
 </div>
 
@@ -617,7 +760,29 @@ moveSlider();
 function moveSlider(){
 const width=cards[0].offsetWidth+40;
 track.style.transform=`translateX(-${index*width*perSlide}px)`;
+}const certTrack = document.querySelector(".cert-track");
+const certCards = document.querySelectorAll(".cert-link");
+
+let certIndex = 0;
+const certPerSlide = 3;
+const certTotal = Math.ceil(certCards.length / certPerSlide);
+
+function certNext(){
+certIndex = (certIndex + 1) % certTotal;
+moveCert();
 }
+
+function certPrev(){
+certIndex = (certIndex - 1 + certTotal) % certTotal;
+moveCert();
+}
+
+function moveCert(){
+const width = certCards[0].offsetWidth + 40;
+certTrack.style.transform = `translateX(-${certIndex * width * certPerSlide}px)`;
+}
+
+
 
 </script>
 
